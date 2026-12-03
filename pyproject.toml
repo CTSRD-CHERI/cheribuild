@@ -122,8 +122,8 @@ invalid-argument-type = "ignore" # Weird false positive with pytest.skip/fail
 too-many-positional-arguments = "ignore" # Weird false positive with pytest.skip/fail
 
 [dependency-groups]
-# Runtime/test-only deps: this is what the Jenkins python-baseline (python:3.9.6)
-# and python-latest containers install via requirements.txt to run the test suite.
+# Runtime/test-only deps: this is what the GitHub Actions build-docker matrix
+# (including python:3.9.6) installs to run the test suite.
 # Keep this free of the heavier lint/type-check tools below, which aren't
 # guaranteed to support ancient Python versions.
 test = [
