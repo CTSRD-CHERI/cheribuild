@@ -887,6 +887,13 @@ class GitRepository(SourceRepository):
         # handle repositories that have moved:
         self._handle_old_urls(current_project, src_dir)
 
+        # If --pin-revisions is passed, make sure each repo is passed an explicit git-revision flag.
+        # This is useful to have reproducible builds.
+        if current_project.config.pin_revisions and revision is None:
+            raise RuntimeError(
+                f"Please provide --{current_project.target}/git-revision $hash required by --pin-revisions"
+            )
+
         # Handle forced branches before fetching, so we don't try to fetch from a broken
         # remote if we are about to switch branches anyway.
         self._handle_branch_switch(current_project, src_dir)

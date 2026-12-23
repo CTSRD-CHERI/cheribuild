@@ -510,6 +510,11 @@ class CheriConfig(ConfigBase, metaclass=ABCMeta):
         self.only_dependencies = loader.add_bool_option(
             "only-dependencies", help="Only build dependencies of targets, not the targets themselves"
         )
+        self.pin_revisions = loader.add_bool_option(
+            "pin-revisions",
+            help="For each target, ensure that git-revision is explicitly passed for it (and for its "
+            "dependencies, eg if -d is passed)",
+        )
 
         self.mips_cheri_bits = 128  # Backwards compat
         self.docker = loader.add_bool_option(
