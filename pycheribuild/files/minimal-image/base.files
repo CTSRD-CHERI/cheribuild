@@ -11,24 +11,9 @@ sbin/resolvconf
 sbin/init
 tmp
 
-# Clear is a shell script so not part of cheribsdbox
-usr/bin/clear
 # These are shell scripts and therefore need to be included
-usr/bin/bg
-usr/bin/cd
+usr/bin/clear
 usr/bin/command
-usr/bin/fc
-usr/bin/fg
-usr/bin/getopts
-usr/bin/hash
-usr/bin/jobs
-usr/bin/read
-usr/bin/type
-usr/bin/ulimit
-usr/bin/umask
-usr/bin/unalias
-usr/bin/wait
-# Also a shell script
 usr/sbin/service
 
 usr/share/misc/termcap
